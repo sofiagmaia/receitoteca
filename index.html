@@ -1,0 +1,193 @@
+
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Receitoteca: seu livro de receitas digital. Guarde, organize e encontre suas receitas favoritas em um só lugar."
+    />
+    <!--define uma descrição da página que pode aparecer nos resultados dos mecanismos de busca, como o google-->
+    <title>Receitoteca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!--Preconnect prepara a conexão dos servidores da fonte pra carregar elas mais rápido-->
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--crossorigin informa ao navegador que a conexão antecipada (preconnect) será feito usando as regras do CORS-->
+    <!--o CORS é um mecanismo de segurança dos navegadores que controla quando um site pode acessar recursos de outro domínio-->
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header"> <!--parte de cima do site (cabeçalho)-->
+      <div class="container header-content"> 
+        <a href="#" class="logo">Receitoteca<span>.</span></a>
+
+        <nav class="nav"> <!--menu de navegação-->
+          <a href="#inicio">Início</a>
+          <a href="#minhas-receitas">Meu livro</a>
+          <a href="#categorias">Categorias</a>
+        </nav>
+
+        <div class="header-actions"> <!--botões de criar e entrar-->
+          <a href="#" class="btn-login">Entrar</a>
+          <a href="#" class="btn-primary">Criar conta</a>
+        </div>
+
+        <button class="menu-toggle" aria-label="Abrir menu"> <!--ícone hambúrguer que cria o botão de menu para dispositivos móveis -->
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">  <!-- area de destaque no início do site, hero porque em desenvolvimento web, é a área de destaque que aparece geralmente no início-->
+        <div class="container hero-content">
+          <div class="hero-text">
+            <span class="hero-tag">SEU LIVRO DE RECEITAS DIGITAL</span> <!--span indica um trecho de conteúdo pequeno, geralmente dentro de outro conteúdo-->
+            <h1>Suas receitas favoritas, <span>sempre à mão.</span></h1>
+            <p>
+              Guarde suas receitas especiais, organize seus pratos favoritos e
+              tenha tudo o que você ama cozinhar em um só lugar.
+            </p>
+            <a href="#adicionar-receita" class="btn-primary"
+              >Adicionar minha receita</a
+            >
+          </div>
+
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85"
+              alt="Mesa com alimentos frescos e ingredientes"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="search-section">
+        <div class="container">
+          <form class="search-bar" id="search-form">
+            <span class="search-icon">⌕</span>
+            <input
+              type="search"
+              id="search-input"
+              name="search"
+              placeholder="Busque pelo nome ou por um ingrediente..."
+              aria-label="Buscar receitas por nome ou ingrediente"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary">Buscar</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="categories section" id="categorias">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="section-tag">ORGANIZE SEU LIVRO</span>
+              <h2>Suas categorias</h2>
+            </div>
+          </div>
+
+          <div class="category-grid">
+            <a href="#" class="category-card">
+              <span class="category-icon">🍰</span>
+              <h3>Doces</h3>
+            </a>
+
+            <a href="#" class="category-card">
+              <span class="category-icon">🍝</span>
+              <h3>Massas</h3>
+            </a>
+
+            <a href="#" class="category-card">
+              <span class="category-icon">🥗</span>
+              <h3>Saladas</h3>
+            </a>
+
+            <a href="#" class="category-card">
+              <span class="category-icon">🍗</span>
+              <h3>Carnes</h3>
+            </a>
+
+            <a href="#" class="category-card">
+              <span class="category-icon">🥖</span>
+              <h3>Padaria</h3>
+            </a>
+
+            <a href="#" class="category-card">
+              <span class="category-icon">🥤</span>
+              <h3>Bebidas</h3>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="recipes section" id="minhas-receitas">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="section-tag">SUA COLEÇÃO PESSOAL</span>
+              <h2>Meu livro de receitas</h2>
+              <p>Todas as suas receitas reunidas em um só lugar.</p>
+            </div>
+
+            <a href="#adicionar-receita" class="btn-primary">+ Nova receita</a>
+          </div>
+
+          <div class="recipes-empty">
+            <div class="empty-icon">📖</div>
+            <h3>Seu livro está esperando por receitas!</h3>
+            <p>
+              Comece adicionando aquela receita especial que você não quer
+              esquecer.
+            </p>
+            <a href="#adicionar-receita" class="btn-primary"
+              >Adicionar primeira receita</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="add-recipe section" id="adicionar-receita">
+        <div class="container add-recipe-content">
+          <div class="add-recipe-text">
+            <span class="section-tag">UM LIVRO COM A SUA CARA</span>
+            <h2>Suas receitas merecem um lugar especial.</h2>
+            <p>
+              Registre seus ingredientes, modo de preparo e aquelas pequenas
+              histórias que tornam cada receita única.
+            </p>
+            <a href="#" class="btn-primary">Começar meu livro</a>
+          </div>
+
+          <div class="add-recipe-image">
+            <img
+              src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=900&q=85"
+              alt="Caderno de receitas e ingredientes sobre uma mesa"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <a href="#" class="logo">Receitoteca<span>.</span></a>
+        <p>Um lugar para guardar tudo o que tem sabor.</p>
+        <span class="footer-copy"
+          >© 2027 Receitoteca. Feito por Sofia Gonçalves Maia.</span
+        >
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

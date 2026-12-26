@@ -1,0 +1,607 @@
+:root {
+    --cream: #F8F3EB;
+    --white: #FFFEFC;
+    --terracotta: #B76E52;
+    --terracotta-dark: #9E5940;
+    --beige: #D9B99B;
+    --brown: #6D493B;
+    --text: #49372F;
+    --text-light: #8B7B70;
+    --border: #EAE0D5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*faz com que a largura e altura já incluam o conteúdo, o padding e a borda*/
+}
+
+html {
+    scroll-behavior: smooth; /*ativa a rolagem suave da página*/
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none; /*inherit faz com que o elemento receba o valor da propriedade css do elemento pai,  então o elemento a está herdando a color do body*/
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 75px 0;
+}
+
+.header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px; /*gap é o espaçamento entre linhas e colunas*/
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--brown);
+}
+
+.logo span {
+    color: var(--terracotta);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 32px; /*gap é o espaçamento entre linhas e colunas*/
+}
+
+.nav a {
+    font-size: 14px;
+    color: var(--text-light);
+    transition: color 0.2s; /*mudança de cor na em 0,2 segundos*/
+}
+
+.nav a:hover {
+    color: var(--terracotta);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px; /*gap é o espaçamento entre linhas e colunas*/
+}
+
+.btn-login {
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s; /*mudança de cor na em 0,2 segundos*/
+}
+
+.btn-login:hover {
+    color: var(--terracotta);
+}
+
+.btn-primary {
+    display: inline-flex; /*combina os elementos inline e flex, o inline diz que os elementos podem ficar na mesma linha que os outros sem ocupar toda a largura disponível e o flex organiza os elementos usando flexbox (organiza os elementos dentro de um container)*/
+    justify-content: center;
+    align-items: center;
+    padding: 14px 23px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--terracotta);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.2s; /*mudança da cor de fundo em 0,2 segundos*/
+}
+
+.btn-primary:hover {
+    background-color: var(--terracotta-dark);
+    transform: translateY(-2px); /*desloca o elemento 2px pra cima*/
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;  /*faz com que elementos fiquem um abaixo do outro verticalmente*/
+    gap: 5px; /*gap é o espaçamento entre linhas e colunas*/
+    border: none;
+    background: none;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    width: 24px;
+    height: 2px;
+    background-color: var(--brown);
+    border-radius: 2px;
+}
+
+.hero {
+    background-color: var(--cream);
+    padding: 65px 0 75px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr; /*o grid-template-columns está definindo as colunas e o fr a porporção de espaço que cada uma recebe*/
+    align-items: center;
+    gap: 70px; /*gap é o espaçamento entre linhas e colunas*/
+}
+
+.hero-tag,
+.section-tag {
+    display: inline-block;
+    color: var(--terracotta);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.hero h1 {
+    max-width: 550px;
+    margin: 22px 0;
+    color: var(--brown);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.13;
+    font-weight: 600;
+}
+
+.hero h1 span {
+    color: var(--terracotta);
+}
+
+.hero-text > p {
+    max-width: 430px;
+    margin-bottom: 28px;
+    color: var(--text-light);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover; /*object-fit controla como uma imagem ou um vídeo de ajustam dentro de um espaço com tamanho definido e o cover manda preencher todo o espaço disponível*/
+    border-radius: 180px 180px 12px 12px;
+}
+
+.search-section {
+    position: relative;
+    z-index: 2; /*controla a ordem de sobreposição dos elementos na página*/
+    margin-top: -27px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px; /*gap é o espaçamento entre linhas e colunas*/
+    padding: 10px 12px 10px 22px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px #49372F0A;
+}
+
+.search-icon {
+    color: var(--terracotta);
+    font-size: 27px;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 14px;
+    background: transparent;
+}
+
+.search-bar input::placeholder {
+    color: #A99B90;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px; /*gap é o espaçamento entre linhas e colunas*/
+    margin-bottom: 32px;
+}
+
+.section-heading h2 {
+    margin-top: 10px;
+    color: var(--brown);
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.section-heading p {
+    margin-top: 9px;
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.categories {
+    padding-top: 65px;
+    padding-bottom: 55px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /*o grid-template-columns está definindo as colunas e o fr a porporção de espaço que cada uma recebe*/
+    gap: 16px;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;  /*faz com que elementos fiquem um abaixo do outro verticalmente*/
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 115px;
+    padding: 18px 12px;
+    background-color: var(--cream);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--brown);
+    transition: 0.2s; /*faz com que todas as propriedades que mudarem no cartão tenham uma transição de 0,2 segundos*/
+}
+
+.category-card:hover {
+    border-color: var(--beige);
+    background-color: #F4EAE0;
+    transform: translateY(-4px); /*está deslocando o elemento 4px pra cima*/
+}
+
+.category-icon {
+    display: none; /*esconde e não ocupa espaço*/
+}
+
+.category-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.recipes {
+    padding-top: 65px;
+    padding-bottom: 75px;
+    background-color: #FCFAF7;
+}
+
+.recipes-empty {
+    display: flex;
+    flex-direction: column; /*faz com que elementos fiquem um abaixo do outro verticalmente*/
+    align-items: center;
+    justify-content: center;
+    min-height: 290px;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: var(--white);
+    border: 1px dashed var(--beige);
+    border-radius: 14px;
+}
+
+.empty-icon {
+    display: none; /*esconde e não ocupa espaço*/
+}
+
+.recipes-empty h3 {
+    margin-bottom: 10px;
+    color: var(--brown);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.recipes-empty p {
+    max-width: 390px;
+    margin-bottom: 23px;
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.add-recipe {
+    padding: 65px 0;
+}
+
+.add-recipe-content {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr; /*o grid-template-columns está definindo as colunas e o fr a porporção de espaço que cada uma recebe*/
+    align-items: center;
+    gap: 65px; /*gap é o espaçamento entre linhas e colunas*/
+}
+
+.add-recipe-text h2 {
+    max-width: 480px;
+    margin: 15px 0;
+    color: var(--brown);
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.add-recipe-text p {
+    max-width: 440px;
+    margin-bottom: 25px;
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.add-recipe-image {
+    width: 100%;
+    max-width: 410px;
+    justify-self: end;
+}
+
+.add-recipe-image img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.footer {
+    padding: 30px 0;
+    background-color: var(--cream);
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px; /*gap é o espaçamento entre linhas e colunas*/
+}
+
+.footer .logo {
+    font-size: 20px;
+}
+
+.footer p,
+.footer-copy {
+    color: var(--text-light);
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .nav {
+        gap: 17px; /*gap é o espaçamento entre linhas e colunas*/
+    }
+
+    .hero-content {
+        gap: 35px; /*gap é o espaçamento entre linhas e colunas*/
+    }
+
+    .hero-image img {
+        height: 330px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr); /*o grid-template-columns está definindo as colunas e o fr a porporção de espaço que cada uma recebe*/
+    }
+
+    .add-recipe-content {
+        gap: 35px; /*gap é o espaçamento entre linhas e colunas*/
+    }
+}
+
+@media (max-width: 650px) {
+    .container {
+        width: 90%;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .header-content {
+        min-height: 70px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav,
+    .header-actions {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .hero {
+        padding: 45px 0 55px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr; /*o grid-template-columns está definindo as colunas e o fr a porporção de espaço que cada uma recebe*/
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-text > p {
+        font-size: 14px;
+    }
+
+    .hero-image {
+        padding-left: 15px;
+    }
+
+    .hero-image img {
+        height: 280px;
+        border-radius: 120px 120px 10px 10px;
+    }
+
+    .search-section {
+        margin-top: -20px;
+    }
+
+    .search-bar {
+        gap: 9px; /*gap é o espaçamento entre linhas e colunas*/
+        padding: 8px 9px 8px 13px;
+    }
+
+    .search-bar input {
+        font-size: 11px;
+    }
+
+    .search-bar .btn-primary {
+        padding: 11px 12px;
+        font-size: 11px;
+    }
+
+    .section-heading {
+        align-items: flex-start; /*alinha os itens à esauerda*/
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .section-heading p {
+        max-width: 290px;
+    }
+
+    .categories {
+        padding-top: 50px;
+        padding-bottom: 40px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr); /*o grid-template-columns está definindo as colunas e o fr a porporção de espaço que cada uma recebe*/
+        gap: 10px; /*gap é o espaçamento entre linhas e colunas*/
+    }
+
+    .category-card {
+        min-height: 90px;
+        padding: 12px 8px;
+    }
+
+    .category-card h3 {
+        font-size: 11px;
+    }
+
+    .recipes {
+        padding-top: 45px;
+        padding-bottom: 55px;
+    }
+
+    .recipes .section-heading {
+        flex-direction: column; /*faz com que elementos fiquem um abaixo do outro verticalmente*/
+        align-items: flex-start;
+    }
+
+    .recipes .section-heading > .btn-primary {
+        padding: 11px 16px;
+        font-size: 12px;
+    }
+
+    .recipes-empty {
+        min-height: 250px;
+        padding: 30px 18px;
+    }
+
+    .recipes-empty h3 {
+        font-size: 21px;
+    }
+
+    .recipes-empty p {
+        font-size: 12px;
+    }
+
+    .add-recipe {
+        padding: 50px 0;
+    }
+
+    .add-recipe-content {
+        grid-template-columns: 1fr; /*o grid-template-columns está definindo as colunas e o fr a porporção de espaço que cada uma recebe*/
+        gap: 30px; /*gap é o espaçamento entre linhas e colunas*/
+    }
+
+    .add-recipe-text h2 {
+        font-size: 28px;
+    }
+
+    .add-recipe-text p {
+        font-size: 13px;
+    }
+
+    .add-recipe-image {
+        max-width: 100%;
+        justify-self: stretch; /*faz com que um elemento se estique para ocupar todo o espaço disponível na direção do eixo de alinhamento*/
+    }
+
+    .add-recipe-image img {
+        height: 230px;
+    }
+
+    .footer-content {
+        flex-direction: column; /*faz com que os elementos fiquem um abaixo do outro verticalmente*/
+        align-items: flex-start;
+        gap: 12px; /*gap é o espaçamento entre linhas e colunas*/
+    }
+}
+
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .category-grid {
+        gap: 8px; /*gap é o espaçamento entre linhas e colunas*/
+    }
+
+    .category-card {
+        min-height: 82px;
+    }
+
+    .add-recipe-text h2 {
+        font-size: 25px;
+    }
+}
