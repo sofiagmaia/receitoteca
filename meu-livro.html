@@ -1,0 +1,190 @@
+
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Seu livro pessoal de receitas. Guarde, organize e encontre seus pratos favoritos."
+    />
+    <title>Meu Livro | Receitoteca</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="pagina-livro">
+    <header class="header">
+      <div class="container header-content">
+        <a href="index.html" class="logo">Receitoteca<span>.</span></a>
+
+        <nav class="nav">
+          <a href="index.html">Início</a>
+          <a href="#minhas-receitas">Meu livro</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="index.html" class="btn-primary">Voltar ao início</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="recipes section" id="minhas-receitas">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="section-tag">SUA COLEÇÃO PESSOAL</span>
+              <h1>Meu livro de receitas</h1>
+              <p>
+                Todas as suas receitas favoritas reunidas em um só lugar.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="btn-primary"
+              id="open-recipe-form"
+            >
+              + Nova receita
+            </button>
+          </div>
+
+          <form class="search-bar" id="search-form">
+            <span class="search-icon">⌕</span>
+            <input
+              type="search"
+              id="search-input"
+              name="search"
+              placeholder="Busque pelo nome ou por um ingrediente..."
+              aria-label="Buscar receitas por nome ou ingrediente"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary">Buscar</button>
+          </form>
+
+          <div class="recipes-empty" id="recipes-list">
+            <div class="empty-icon">📖</div>
+            <h3>Seu livro está esperando por receitas!</h3>
+            <p>
+              Comece adicionando aquela receita especial que você não quer
+              esquecer.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="add-recipe section"
+        id="adicionar-receita"
+        hidden
+      >
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="section-tag">NOVA RECEITA</span>
+              <h2>Adicione ao seu livro</h2>
+              <p>Registre os detalhes daquela receita especial.</p>
+            </div>
+          </div>
+
+          <form class="recipe-form" id="recipe-form">
+            <div class="form-group">
+              <label for="recipe-name">Nome da receita</label>
+              <input
+                type="text"
+                id="recipe-name"
+                name="recipe-name"
+                placeholder="Ex.: Bolo de cenoura"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="recipe-category">Categoria</label>
+              <select id="recipe-category" name="recipe-category" required>
+                <option value="">Selecione uma categoria</option>
+                <option value="doces">Doces</option>
+                <option value="massas">Massas</option>
+                <option value="saladas">Saladas</option>
+                <option value="carnes">Carnes</option>
+                <option value="padaria">Padaria</option>
+                <option value="bebidas">Bebidas</option>
+                <option value="outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="recipe-ingredients">Ingredientes</label>
+              <textarea
+                id="recipe-ingredients"
+                name="recipe-ingredients"
+                placeholder="Escreva os ingredientes e suas quantidades..."
+                rows="5"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="recipe-preparation">Modo de preparo</label>
+              <textarea
+                id="recipe-preparation"
+                name="recipe-preparation"
+                placeholder="Descreva o passo a passo da receita..."
+                rows="6"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="recipe-time">Tempo de preparo (minutos)</label>
+              <input
+                type="number"
+                id="recipe-time"
+                name="recipe-time"
+                min="1"
+                placeholder="Ex.: 40"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="recipe-servings">Rendimento (porções)</label>
+              <input
+                type="number"
+                id="recipe-servings"
+                name="recipe-servings"
+                min="1"
+                placeholder="Ex.: 8"
+              />
+            </div>
+
+
+            <button type="submit" class="btn-primary">
+              Salvar receita
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <a href="index.html" class="logo">Receitoteca<span>.</span></a>
+        <p>Um lugar para guardar tudo o que tem sabor.</p>
+        <span class="footer-copy">
+          © 2027 Receitoteca. Feito por Sofia Gonçalves Maia.
+        </span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

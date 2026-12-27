@@ -1,3 +1,4 @@
+
 :root {
     --cream: #F8F3EB;
     --white: #FFFEFC;
@@ -26,13 +27,26 @@ body {
     font-family: 'DM Sans', sans-serif;
 }
 
+/* Ajustes exclusivos da página Meu Livro */
+.pagina-livro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.pagina-livro main {
+    flex: 1;
+}
+
 a {
     text-decoration: none; /*inherit faz com que o elemento receba o valor da propriedade css do elemento pai,  então o elemento a está herdando a color do body*/
     color: inherit;
 }
 
 button,
-input {
+input,
+select,
+textarea {
     font: inherit;
 }
 
@@ -240,7 +254,8 @@ img {
     margin-bottom: 32px;
 }
 
-.section-heading h2 {
+.section-heading h2,
+.section-heading h1 {
     margin-top: 10px;
     color: var(--brown);
     font-family: 'Playfair Display', serif;
@@ -377,6 +392,72 @@ img {
     border-radius: 12px;
 }
 
+/* Estilos do formulário de receitas */
+.recipe-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group:nth-child(3),
+.form-group:nth-child(4),
+.form-group:nth-child(7) {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--terracotta);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #A99B90;
+}
+
+.recipe-form > button {
+    justify-self: start;
+}
+
+/* Rodapé */
 .footer {
     padding: 30px 0;
     background-color: var(--cream);
@@ -496,7 +577,8 @@ img {
         align-items: flex-start; /*alinha os itens à esauerda*/
     }
 
-    .section-heading h2 {
+    .section-heading h2,
+    .section-heading h1 {
         font-size: 26px;
     }
 
@@ -577,6 +659,22 @@ img {
         height: 230px;
     }
 
+    .recipe-form {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 18px;
+    }
+
+    .form-group:nth-child(3),
+    .form-group:nth-child(4),
+    .form-group:nth-child(7) {
+        grid-column: auto;
+    }
+
+    .recipe-form > button {
+        width: 100%;
+    }
+
     .footer-content {
         flex-direction: column; /*faz com que os elementos fiquem um abaixo do outro verticalmente*/
         align-items: flex-start;
@@ -589,7 +687,8 @@ img {
         font-size: 34px;
     }
 
-    .section-heading h2 {
+    .section-heading h2,
+    .section-heading h1 {
         font-size: 23px;
     }
 
