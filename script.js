@@ -5,6 +5,16 @@ botaoNovaReceita.addEventListener("click", function () {
   // O botãoNovaReceita usa o método addEventListener para escutar o evento click
   // Quando esse evento acontece, a função é executada e o formulário aparece
   formularioReceita.hidden = false;
+
+  formularioReceita.scrollIntoView({ 
+    // scrollIntoView é um método faz a página rolar até o elemento 
+    behavior: "smooth", 
+    // behavior é uma propriedade que faz a página rolar até um elemento
+    //smooth é suave e instant é instantâneo
+    block: "start"
+    // block é uma propriedade que define o alinhamento do elementom na tela (formulário)
+    // start alinha o início do elemento com o início da área visível, center centraliza o elemento e end alinha com o final
+  });
 });
 
 const nomeReceita = document.getElementById("recipe-name");
@@ -13,3 +23,15 @@ const ingredientesReceita = document.getElementById("recipe-ingredients");
 const preparoReceita = document.getElementById("recipe-preparation");
 const tempoReceita = document.getElementById("recipe-time");
 const rendimentoReceita = document.getElementById("recipe-servings");
+
+const formulario = document.getElementById("recipe-form");
+formulario.addEventListener("submit", function (event) {
+  // addEventListener é o método que vê se o evento acontece em um elemento
+  // submit é o evento que é observado
+  // function (event) é a função que será executada se o evento de submit acontecer
+  event.preventDefault();
+  // event é o evento de enviar o formulário (submit)
+  // preventDefault é um método que impede o comportamento padrão do navegador. esse comportamento padrão é aquilo que o navegador já faz automaticamente quando determinada ação acontece, sem precisar de JavaScript
+  // no caso do formulário, quando a pessoa clica em "Salvar Receita" o navegador tenta enviar o formulário da maneira tradiciona e isso pode fazer a página recarregar ou navegar para outro endereço, mas quero que o JS receba os dados da receita sem sair da página
+
+});
