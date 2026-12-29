@@ -44,24 +44,55 @@ formulario.addEventListener("submit", function (event) {
   const tempo = tempoReceita.value;
   const rendimento = rendimentoReceita.value;
 
+  const objetoReceita = { // criando objeto pra usarmos no localStorage
+  nome: nome,
+  categoria: categoria,
+  ingredientes: ingredientes,
+  preparo: preparo,
+  tempo: tempo,
+  rendimento: rendimento
+};
+
+const receitaEmTexto = JSON.stringify(objetoReceita); // transforma o objeto em texto, pra adicionarmos no localStorage
+localStorage.setItem("receitas", receitaEmTexto); 
+// localStorage acessa o armazenamento no navegador
+// setItem() salva a informação
+// "receitas" é a chave que identifica o que estamos armazenando (a chave receitas que da acesso ao receitaEmTexto)
+// receitaEmTexto é o texto (variável) que com as informações da receita
+
 const receita = document.createElement("div"); // cria a div pra ser adicionada a receita
+receita.classList.add("recipe-card"); // adiciona a classe recipe-card para poder mexer no CSS 
 
 const tituloReceita = document.createElement("h3"); // cria um título para a receita
-
 tituloReceita.textContent = nome; // pega o nome da receita do formulário
-
 receita.appendChild(tituloReceita); // coloca o título dentro da div da receita
 
 const textoCategoria = document.createElement("p"); // cria um parágrafo para a categoria
-
 textoCategoria.textContent = categoria; // coloca a categoria escolhida dentro do parágrafo
-
+textoCategoria.classList.add("recipe-category"); // adiciona a classe recipe-category pra mexer no CSS
 receita.appendChild(textoCategoria); // coloca o parágrafo dentro da div da receita
 
-listaReceitas.appendChild(receita); // coloca o elemento receita dentro da variável listaReceitas
+const textoIngredientes = document.createElement("p"); // cria um parágrafo para os ingredientes
+textoIngredientes.textContent = "Ingredientes: " + ingredientes; // coloca os ingredientes dentro do parágrafo
+receita.appendChild(textoIngredientes); // coloca o parágrafo dentro da div da receita
 
-  alert("Sua receita foi salva com sucesso!");
-  formulario.reset();
+const modoPreparo = document.createElement("p"); // cria um parágrafo para o modo de preparo
+modoPreparo.textContent = "Modo de preparo: " + preparo; // coloca o modo de preparo dentro do parágrafo
+receita.appendChild(modoPreparo); // coloca o parágrafo dentro da div da receita
+
+const tempoPreparo = document.createElement("p"); // cria um parágrafo para o tempo de preparo
+tempoPreparo.textContent = "Tempo de preparo: " + tempo; // coloca o tempo de preparo dentro do parágrafo
+receita.appendChild(tempoPreparo); // coloca o parágrafo dentro da div da receita
+
+const rendimentoDaReceita = document.createElement("p"); // cria um parágrafo para o rendimento da receita
+rendimentoDaReceita.textContent = "Rendimento: " + rendimento; // coloca o rendimento da receita dentro do parágrafo
+receita.appendChild(rendimentoDaReceita); // coloca o parágrafo dentro da div da receita
+
+
+listaReceitas.appendChild(receita); // adiciona o card completo da receita ao HTML
+
+alert("Sua receita foi salva com sucesso!");
+ formulario.reset();
 });
 
 
