@@ -44,10 +44,24 @@ formulario.addEventListener("submit", function (event) {
   const tempo = tempoReceita.value;
   const rendimento = rendimentoReceita.value;
 
-  const receita = document.createElement("div"); // cria a div pra ser adicionada a receita
-  receita.textContent = nome; // pega o nome da receita do formulário
-  listaReceitas.appendChild(receita); // coloca o elemento receita dentro da variável listaReceitas
+const receita = document.createElement("div"); // cria a div pra ser adicionada a receita
+
+const tituloReceita = document.createElement("h3"); // cria um título para a receita
+
+tituloReceita.textContent = nome; // pega o nome da receita do formulário
+
+receita.appendChild(tituloReceita); // coloca o título dentro da div da receita
+
+const textoCategoria = document.createElement("p"); // cria um parágrafo para a categoria
+
+textoCategoria.textContent = categoria; // coloca a categoria escolhida dentro do parágrafo
+
+receita.appendChild(textoCategoria); // coloca o parágrafo dentro da div da receita
+
+listaReceitas.appendChild(receita); // coloca o elemento receita dentro da variável listaReceitas
 
   alert("Sua receita foi salva com sucesso!");
   formulario.reset();
 });
+
+
