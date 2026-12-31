@@ -1,3 +1,4 @@
+
 const botaoNovaReceita = document.getElementById("open-recipe-form");
 const formularioReceita = document.getElementById("adicionar-receita");
 
@@ -10,6 +11,10 @@ const rendimentoReceita = document.getElementById("recipe-servings");
 
 const formulario = document.getElementById("recipe-form");
 const listaReceitas = document.getElementById("recipes-list");
+const mensagemLivroVazio = document.getElementById("recipes-empty");
+
+const formularioBusca = document.getElementById("search-form");
+const campoBusca = document.getElementById("search-input");
 
 botaoNovaReceita.addEventListener("click", function () {
   // O botãoNovaReceita usa o método addEventListener para escutar o evento click
@@ -26,6 +31,47 @@ botaoNovaReceita.addEventListener("click", function () {
     // start alinha o início do elemento com o início da área visível, center centraliza o elemento e end alinha com o final
   });
 });
+
+function criarCardReceita(
+  nome,
+  categoria,
+  ingredientes,
+  preparo,
+  tempo,
+  rendimento,
+) {
+  // código que cria o card de receitas tanto quanto a pessoa confirma o formulário quanto quando a pessoa abrir a página de receitas
+  const receita = document.createElement("div"); // cria a div pra ser adicionada a receita
+  receita.classList.add("recipe-card"); // adiciona a classe recipe-card para poder mexer no CSS
+
+  const tituloReceita = document.createElement("h3"); // cria um título para a receita
+  tituloReceita.textContent = nome; // pega o nome da receita do formulário
+  receita.appendChild(tituloReceita); // coloca o título dentro da div da receita
+
+  const textoCategoria = document.createElement("p"); // cria um parágrafo para a categoria
+  textoCategoria.textContent = categoria; // coloca a categoria escolhida dentro do parágrafo
+  textoCategoria.classList.add("recipe-category"); // adiciona a classe recipe-category pra mexer no CSS
+  receita.appendChild(textoCategoria); // coloca o parágrafo dentro da div da receita
+
+  const textoIngredientes = document.createElement("p"); // cria um parágrafo para os ingredientes
+  textoIngredientes.textContent = "Ingredientes: " + ingredientes; // coloca os ingredientes dentro do parágrafo
+  receita.appendChild(textoIngredientes); // coloca os ingredientes dentro do parágrafo
+
+  const modoPreparo = document.createElement("p"); // cria um parágrafo para o modo de preparo
+  modoPreparo.textContent = "Modo de preparo: " + preparo; // coloca o modo de preparo dentro do parágrafo
+  receita.appendChild(modoPreparo); // coloca o parágrafo dentro da div da receita
+
+  const tempoPreparo = document.createElement("p"); // cria um parágrafo para o tempo de preparo
+  tempoPreparo.textContent = "Tempo de preparo: " + tempo; // coloca o tempo de preparo dentro do parágrafo
+  receita.appendChild(tempoPreparo); // coloca o parágrafo dentro da div da receita
+
+  const rendimentoDaReceita = document.createElement("p"); // cria um parágrafo para o rendimento da receita
+  rendimentoDaReceita.textContent = "Rendimento: " + rendimento; // coloca o rendimento da receita dentro do parágrafo
+  receita.appendChild(rendimentoDaReceita); // coloca o parágrafo dentro da div da receita
+
+  listaReceitas.appendChild(receita); // adiciona o card completo da receita ao HTML
+  mensagemLivroVazio.hidden = true;
+}
 
 formulario.addEventListener("submit", function (event) {
   // addEventListener é o método que vê se o evento acontece em um elemento
@@ -68,43 +114,70 @@ formulario.addEventListener("submit", function (event) {
     listaDeReceitas = []; // se não existir começa uma lista vazia (array vazio porque podem ter várias receitas)
   }
   listaDeReceitas.push(objetoReceita); // adiciona um elemento no final do array
+  const listaDeReceitasEmTexto = JSON.stringify(listaDeReceitas); // transforma todo o array em texto para conseguir armazenar todas as receitas juntas
 
-  // COLOCAR DEPOIS localStorage.setItem("receitas", receitaEmTexto);
-  // localStorage acessa o armazenamento no navegador
-  // setItem() salva a informação
-  // "receitas" é a chave que identifica o que estamos armazenando (a chave receitas que da acesso ao receitaEmTexto)
-  // receitaEmTexto é o texto (variável) que com as informações da receita
-
-  const receita = document.createElement("div"); // cria a div pra ser adicionada a receita
-  receita.classList.add("recipe-card"); // adiciona a classe recipe-card para poder mexer no CSS
-
-  const tituloReceita = document.createElement("h3"); // cria um título para a receita
-  tituloReceita.textContent = nome; // pega o nome da receita do formulário
-  receita.appendChild(tituloReceita); // coloca o título dentro da div da receita
-
-  const textoCategoria = document.createElement("p"); // cria um parágrafo para a categoria
-  textoCategoria.textContent = categoria; // coloca a categoria escolhida dentro do parágrafo
-  textoCategoria.classList.add("recipe-category"); // adiciona a classe recipe-category pra mexer no CSS
-  receita.appendChild(textoCategoria); // coloca o parágrafo dentro da div da receita
-
-  const textoIngredientes = document.createElement("p"); // cria um parágrafo para os ingredientes
-  textoIngredientes.textContent = "Ingredientes: " + ingredientes; // coloca os ingredientes dentro do parágrafo
-  receita.appendChild(textoIngredientes); // coloca o parágrafo dentro da div da receita
-
-  const modoPreparo = document.createElement("p"); // cria um parágrafo para o modo de preparo
-  modoPreparo.textContent = "Modo de preparo: " + preparo; // coloca o modo de preparo dentro do parágrafo
-  receita.appendChild(modoPreparo); // coloca o parágrafo dentro da div da receita
-
-  const tempoPreparo = document.createElement("p"); // cria um parágrafo para o tempo de preparo
-  tempoPreparo.textContent = "Tempo de preparo: " + tempo; // coloca o tempo de preparo dentro do parágrafo
-  receita.appendChild(tempoPreparo); // coloca o parágrafo dentro da div da receita
-
-  const rendimentoDaReceita = document.createElement("p"); // cria um parágrafo para o rendimento da receita
-  rendimentoDaReceita.textContent = "Rendimento: " + rendimento; // coloca o rendimento da receita dentro do parágrafo
-  receita.appendChild(rendimentoDaReceita); // coloca o parágrafo dentro da div da receita
-
-  listaReceitas.appendChild(receita); // adiciona o card completo da receita ao HTML
+  localStorage.setItem("receitas", listaDeReceitasEmTexto);
+  // localStorage acessa o armazenamento do navegador
+  // setItem() salva uma informação no armazenamento
+  // "receitas" é a chave que identifica onde a informação será armazenada
+  // listaDeReceitasEmTexto contém o texto com todas as receitas da nossa lista
+  criarCardReceita(nome, categoria, ingredientes, preparo, tempo, rendimento);
+  // chama a função criarCardReceita e passa os dados da receita
 
   alert("Sua receita foi salva com sucesso!");
   formulario.reset();
+});
+
+const receitasSalvas = localStorage.getItem("receitas");
+// faz o JavaScript buscar no armazenamento do navegador as receitas que foram salvas anteriormente
+
+let listaDeReceitasSalvas = [];
+
+if (receitasSalvas !== null) {
+  // verifica se já existem receitas salvas no navegador quando a pessoa abre a página "meu Livro"
+  listaDeReceitasSalvas = JSON.parse(receitasSalvas); // transforma o texto recuperado do localStorage em dado JS
+  listaDeReceitasSalvas.forEach(function (receita) {
+    // forEach percorre cada elemento do array
+    // function (receita) cria a função que será executada para cada elemento
+    // receita representa uma receita por vez
+
+    criarCardReceita(
+      // chamamos a função criarCardReceita, que vai pegar os dados do objeto receita e criar o card novamente pra receitas que ja existem
+      receita.nome,
+      receita.categoria,
+      receita.ingredientes,
+      receita.preparo,
+      receita.tempo,
+      receita.rendimento,
+    );
+  });
+}
+
+formularioBusca.addEventListener("submit", function (event) {
+  // addEventListener observa o evento submit no formulário de pesquisa
+  // Quando a pessoa clicar em "Buscar", a função será executada
+
+  event.preventDefault();
+  // impede o comportamento padrão do formulário, que poderia recarregar a página
+
+  const termoBusca = campoBusca.value.toLowerCase().trim();
+  // campoBusca.value pega o texto que a pessoa digitou
+  // toLowerCase transforma todas as letras em minúsculas
+  // trim remove os espaços desnecessários do começo e do final do texto
+
+  const receitasFiltradas = listaDeReceitasSalvas.filter(function (receita) {
+    // a variável receitasFiltradas cria um novo array contendo apenas as receitas que passaram pela condição do filter()
+    // filter() percorre todos os elementos do array listaDeReceitasSalvas
+    // function (receita) cria uma função que será executada para cada elemento
+    // receita representa uma receita por vez durante a verificação
+    // receitasFiltradas vai guardar somente as receitas que atenderem à condição
+    return receita.nome.toLowerCase().includes(termoBusca) ||
+      receita.ingredientes.toLowerCase().includes(termoBusca);
+    // receita.nome: acessa o nome da receita.
+    // toLowerCase(): transforma em minúsculas.
+    // includes(termoBusca): verifica se o texto pesquisado aparece ali.
+  });
+
+  listaReceitas.innerHTML = "";
+  // limpa os cards que estavam sendo exibidos anteriormente
 });

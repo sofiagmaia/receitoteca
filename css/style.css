@@ -330,6 +330,10 @@ img {
     border-radius: 14px;
 }
 
+.recipes-empty[hidden] {
+    display: none;
+}
+
 .empty-icon {
     display: none; /*esconde e não ocupa espaço*/
 }
@@ -633,6 +637,10 @@ img {
         font-size: 12px;
     }
 
+    #recipes-list {
+        grid-template-columns: 1fr;
+    }
+
     .add-recipe {
         padding: 50px 0;
     }
@@ -705,12 +713,18 @@ img {
     }
 }
 
+#recipes-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
 .recipe-card { /*card de receitas*/
     background-color: #FFFEFC;
     border: 1px solid #EAE0D5;
     border-radius: 12px;
     padding: 24px;
-    margin-bottom: 20px;
+    margin-bottom: 0;
 }
 
 .recipe-card h3 {
