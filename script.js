@@ -1,4 +1,3 @@
-
 const botaoNovaReceita = document.getElementById("open-recipe-form");
 const formularioReceita = document.getElementById("adicionar-receita");
 
@@ -171,8 +170,10 @@ formularioBusca.addEventListener("submit", function (event) {
     // function (receita) cria uma função que será executada para cada elemento
     // receita representa uma receita por vez durante a verificação
     // receitasFiltradas vai guardar somente as receitas que atenderem à condição
-    return receita.nome.toLowerCase().includes(termoBusca) ||
-      receita.ingredientes.toLowerCase().includes(termoBusca);
+    return (
+      receita.nome.toLowerCase().includes(termoBusca) ||
+      receita.ingredientes.toLowerCase().includes(termoBusca)
+    );
     // receita.nome: acessa o nome da receita.
     // toLowerCase(): transforma em minúsculas.
     // includes(termoBusca): verifica se o texto pesquisado aparece ali.
