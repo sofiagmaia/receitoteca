@@ -11,6 +11,7 @@ const rendimentoReceita = document.getElementById("recipe-servings");
 const formulario = document.getElementById("recipe-form");
 const listaReceitas = document.getElementById("recipes-list");
 const mensagemLivroVazio = document.getElementById("recipes-empty");
+const mensagemBuscaVazia = document.getElementById("no-results");
 
 const formularioBusca = document.getElementById("search-form");
 const campoBusca = document.getElementById("search-input");
@@ -42,6 +43,18 @@ function criarCardReceita(
   // código que cria o card de receitas tanto quanto a pessoa confirma o formulário quanto quando a pessoa abrir a página de receitas
   const receita = document.createElement("div"); // cria a div pra ser adicionada a receita
   receita.classList.add("recipe-card"); // adiciona a classe recipe-card para poder mexer no CSS
+
+  const indiceReceita = listaDeReceitasSalvas.findIndex(function (receitaSalva) {
+  return (
+    receitaSalva.nome === nome &&
+    receitaSalva.ingredientes === ingredientes &&
+    receitaSalva.preparo === preparo
+    // findIndex percorre o array procurando um elemento que atenda à condição
+    // receitaSalva representa cada objeto durante a busca
+    // quando encontra, retorna a posição do array
+    // se não encontrar ele retorna -1
+  );
+});
 
   const tituloReceita = document.createElement("h3"); // cria um título para a receita
   tituloReceita.textContent = nome; // pega o nome da receita do formulário
@@ -99,27 +112,15 @@ formulario.addEventListener("submit", function (event) {
     rendimento: rendimento,
   };
 
-  const receitaEmTexto = JSON.stringify(objetoReceita); // transforma o objeto em texto, pra adicionarmos no localStorage
-  const receitasSalvas = localStorage.getItem("receitas");
-  // "receitas" é a chave
-  // localStorage.getItem("receitas") procura no armazenamento do navegador uma informação indentificada pela chave "receitas"
-  // const receitasSalvas guarda o resultado dessa busca
+  listaDeReceitasSalvas.push(objetoReceita);
+  // adiciona a nova receita ao array que já contém as receitas salvas
 
-  let listaDeReceitas;
-  if (receitasSalvas !== null) {
-    // verifica se existe alguma receita salva
-    listaDeReceitas = JSON.parse(receitasSalvas); // JSON.parse transforma o texto que veio do localStorage em dado JS
-  } else {
-    listaDeReceitas = []; // se não existir começa uma lista vazia (array vazio porque podem ter várias receitas)
-  }
-  listaDeReceitas.push(objetoReceita); // adiciona um elemento no final do array
-  const listaDeReceitasEmTexto = JSON.stringify(listaDeReceitas); // transforma todo o array em texto para conseguir armazenar todas as receitas juntas
+  const listaDeReceitasEmTexto = JSON.stringify(listaDeReceitasSalvas);
+  // transforma o array atualizado em texto para armazenarmos no localStorage
 
   localStorage.setItem("receitas", listaDeReceitasEmTexto);
-  // localStorage acessa o armazenamento do navegador
-  // setItem() salva uma informação no armazenamento
-  // "receitas" é a chave que identifica onde a informação será armazenada
-  // listaDeReceitasEmTexto contém o texto com todas as receitas da nossa lista
+  // salva a lista atualizada no localStorage
+
   criarCardReceita(nome, categoria, ingredientes, preparo, tempo, rendimento);
   // chama a função criarCardReceita e passa os dados da receita
 
@@ -181,4 +182,27 @@ formularioBusca.addEventListener("submit", function (event) {
 
   listaReceitas.innerHTML = "";
   // limpa os cards que estavam sendo exibidos anteriormente
+
+  if (receitasFiltradas.length === 0) {
+  mensagemBuscaVazia.hidden = false;
+} else {
+  mensagemBuscaVazia.hidden = true;
+}
+// receitasFiltradas.length verifica quantas receitas foram encontradas
+// hidden false faz a mensagem aparecer e true esconde
+
+  receitasFiltradas.forEach(function (receita) {
+    // função para mostrar na tela todas as receitas que foram encontradas pela pesquisa
+    // forEach percorre cada receita encontrada
+    // receita representa uma receita por vez
+    // criarCardReceita recebe os dados da receita
+    criarCardReceita(
+      receita.nome,
+      receita.categoria,
+      receita.ingredientes,
+      receita.preparo,
+      receita.tempo,
+      receita.rendimento,
+    );
+  });
 });
